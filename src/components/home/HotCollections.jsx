@@ -1,29 +1,26 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import "keen-slider/keen-slider.min.css";
-import { useKeenSlider } from "keen-slider/react";
-import "./HotCollections.css";
 import Skeleton from "../UI/Skeleton";
+import Carousel from "../UI/Carousel";
 
-const HotCollections = ({}) => {
+const HotCollections = () => {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] =useState(null)
+  const [error, setError] = useState(null);
 
   async function fetchData() {
-   
     try {
-   const response = await axios.get(
-     "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections",
-    );
-    setCollections(response.data);
+      const response = await axios.get(
+        "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections"
+      );
+
+      setCollections(response.data);
     } catch (error) {
-      console.log(error)
-      setError("Unable to load Hot Collections. Please try again later")
-    }
-    finally{
-      setLoading(false)
+      console.log(error);
+      setError("Unable to load Hot Collections. Please try again later");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -31,27 +28,6 @@ const HotCollections = ({}) => {
     fetchData();
   }, []);
 
-  const [sliderRef, instanceRef] = useKeenSlider({
-    loop: true,
-    slides: {
-      perView: 4,
-      spacing: 20,
-    },
-    breakpoints: {
-      "(max-width: 1024px)": {
-        slides: { perView: 3, spacing: 15 },
-      },
-      "(max-width: 768px)": {
-        slides: { perView: 2, spacing: 15 },
-      },
-      "(max-width: 480px)": {
-        slides: { perView: 1, spacing: 10 },
-      },
-    },
-  });
-  useEffect(() => {
-    instanceRef.current?.update();
-  }, [collections, loading]);
   return (
     <section id="section-collections" className="no-bottom">
       <div className="container">
@@ -62,90 +38,85 @@ const HotCollections = ({}) => {
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
-          <div className="slider__container">
-           { !loading && !error && <button 
-              className="slider__button slider__button-left"
-              onClick={() => instanceRef.current?.prev()} 
-            >
-              {"<"}
-            </button>}
-            <div ref={sliderRef} className="keen-slider">
+
+          {error ? (
+            <p>{error}</p>
+          ) : (
+            <Carousel showArrows={!loading && collections.length > 0}>
               {loading
                 ? Array(4)
-                    .fill(4)
+                    .fill(0)
                     .map((_, index) => (
-                      <div className="keen-slider__slide" key={index}>
-                        <div className="nft_coll">
-                          <div className="nft_wrap">
-                            <Skeleton
-                              width={"100%"}
-                              height={200}
-                              borderRadius={10}
-                            />
-                          </div>
-                          <div className="nft_coll_pp">
-                            {" "}
-                            <Skeleton
-                              height={50}
-                              width={50}
-                              borderRadius={"50%"}
-                            />
-                          </div>
-                          <div className="nft_coll_info">
-                            <Skeleton
-                              width={"70%"}
-                              height={18}
-                              borderRadius={4}
-                            />{" "}
-                            <Skeleton
-                              width={"40%"}
-                              height={12}
-                              borderRadius={4}
-                            />
-                          </div>
+                      <div className="nft_coll" key={index}>
+                        <div className="nft_wrap">
+                          <Skeleton
+                            width="100%"
+                            height={200}
+                            borderRadius={10}
+                          />
+                        </div>
+
+                        <div className="nft_coll_pp">
+                          <Skeleton
+                            height={50}
+                            width={50}
+                            borderRadius="50%"
+                          />
+                        </div>
+
+                        <div className="nft_coll_info">
+                          <Skeleton
+                            width="70%"
+                            height={18}
+                            borderRadius={4}
+                          />
+
+                          <Skeleton
+                            width="40%"
+                            height={12}
+                            borderRadius={4}
+                          />
                         </div>
                       </div>
                     ))
-                : error ? <p>{error}</p>
-                : collections.map((collection, id) => (
-                    <div className=" keen-slider__slide  " key={id}>
-                      <div className="nft_coll">
-                        <div className="nft_wrap">
-                          <Link to="/item-details">
-                            <img
-                              src={collection.nftImage}
-                              className="lazy img-fluid"
-                              alt=""
-                            />
-                          </Link>
-                        </div>
-                        <div className="nft_coll_pp">
-                          <Link to="/author">
-                            <img
-                              className="lazy pp-coll"
-                              src={collection.authorImage}
-                              alt=""
-                            />
-                          </Link>
-                          <i className="fa fa-check"></i>
-                        </div>
-                        <div className="nft_coll_info">
-                          <Link to="/explore">
-                            <h4>{collection.title}</h4>
-                          </Link>
-                          <span>ERC-{collection.code}</span>
-                        </div>
+                : collections.map((collection, index) => (
+                    <div
+                      className="nft_coll"
+                      key={collection.id ?? index}
+                    >
+                      <div className="nft_wrap">
+                        <Link to="/item-details">
+                          <img
+                            src={collection.nftImage}
+                            className="lazy img-fluid"
+                            alt=""
+                          />
+                        </Link>
+                      </div>
+
+                      <div className="nft_coll_pp">
+                        <Link to="/author">
+                          <img
+                            className="lazy pp-coll"
+                            src={collection.authorImage}
+                            alt=""
+                          />
+                        </Link>
+
+                        <i className="fa fa-check"></i>
+                      </div>
+
+                      <div className="nft_coll_info">
+                        <Link to="/explore">
+                          <h4>{collection.title}</h4>
+                        </Link>
+
+                        <span>ERC-{collection.code}</span>
                       </div>
                     </div>
                   ))}
-            </div>
-            {!loading && !error && <button
-              className="slider__button slider__button-right "
-              onClick={() => instanceRef.current?.next()}
-            >
-              {">"}
-            </button> }
-          </div>
+            </Carousel>
+          )}
         </div>
       </div>
     </section>
