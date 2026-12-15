@@ -14,7 +14,6 @@ const HotCollections = () => {
       const response = await axios.get(
         "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections"
       );
-
       setCollections(response.data);
     } catch (error) {
       console.log(error);
@@ -85,7 +84,7 @@ const HotCollections = () => {
                       key={collection.id ?? index}
                     >
                       <div className="nft_wrap">
-                        <Link to="/item-details">
+                        <Link to={`/item-details/${collection.nftId}`}>
                           <img
                             src={collection.nftImage}
                             className="lazy img-fluid"
@@ -95,7 +94,7 @@ const HotCollections = () => {
                       </div>
 
                       <div className="nft_coll_pp">
-                        <Link to="/author">
+                        <Link to={`/author/${collection.authorId}`}>
                           <img
                             className="lazy pp-coll"
                             src={collection.authorImage}
