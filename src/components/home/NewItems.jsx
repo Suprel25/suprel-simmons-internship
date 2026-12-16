@@ -10,22 +10,22 @@ const NewItems = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  async function fetchData() {
-    try {
-      const response = await axios.get(
-        "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems"
-      );
-
-      setItems(response.data);
-    } catch (error) {
-      console.log(error);
-      setError("Unable to load New Items. Please try again later");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
+    async function fetchData() {
+      try {
+        const response = await axios.get(
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems",
+        );
+
+        setItems(response.data);
+      } catch (error) {
+        console.log(error);
+        setError("Unable to load New Items. Please try again later");
+      } finally {
+        setLoading(false);
+      }
+    }
+
     fetchData();
   }, []);
 
@@ -52,19 +52,11 @@ const NewItems = () => {
                     .map((_, index) => (
                       <div className="nft__item" key={`skeleton-${index}`}>
                         <div className="author_list_pp">
-                          <Skeleton
-                            width={50}
-                            height={50}
-                            borderRadius="50%"
-                          />
+                          <Skeleton width={50} height={50} borderRadius="50%" />
                         </div>
 
                         <div className="de_countdown">
-                          <Skeleton
-                            width={100}
-                            height={20}
-                            borderRadius={4}
-                          />
+                          <Skeleton width={100} height={20} borderRadius={4} />
                         </div>
 
                         <div className="nft__item_wrap">
@@ -93,11 +85,7 @@ const NewItems = () => {
                           </div>
 
                           <div className="nft__item_like">
-                            <Skeleton
-                              width={40}
-                              height={16}
-                              borderRadius={4}
-                            />
+                            <Skeleton width={40} height={16} borderRadius={4} />
                           </div>
                         </div>
                       </div>
@@ -125,25 +113,26 @@ const NewItems = () => {
                             <div className="nft__item_share">
                               <h4>Share</h4>
 
-                              <a
-                                href=""
-                                target="_blank"
-                                rel="noreferrer"
+                              <button
+                                type="button"
+                                aria-label="Share on Facebook"
                               >
                                 <i className="fa fa-facebook fa-lg"></i>
-                              </a>
+                              </button>
 
-                              <a
-                                href=""
-                                target="_blank"
-                                rel="noreferrer"
+                              <button
+                                type="button"
+                                aria-label="Share on Twitter"
                               >
                                 <i className="fa fa-twitter fa-lg"></i>
-                              </a>
+                              </button>
 
-                              <a href="">
+                              <button
+                                type="button"
+                                aria-label="Share via email"
+                              >
                                 <i className="fa fa-envelope fa-lg"></i>
-                              </a>
+                              </button>
                             </div>
                           </div>
                         </div>
@@ -162,9 +151,7 @@ const NewItems = () => {
                           <h4>{item.title}</h4>
                         </Link>
 
-                        <div className="nft__item_price">
-                          {item.price} ETH
-                        </div>
+                        <div className="nft__item_price">{item.price} ETH</div>
 
                         <div className="nft__item_like">
                           <i className="fa fa-heart"></i>

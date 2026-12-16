@@ -9,23 +9,23 @@ const ItemDetails = () => {
   const [details, setDetails] = useState({});
   const [loading, setLoading] = useState(true);
 
-  async function fetchData() {
-    setLoading(true);
-
-    try {
-      const response = await axios.get(
-        `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`
-      );
-
-      setDetails(response.data);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
+    async function fetchData() {
+      setLoading(true);
+
+      try {
+        const response = await axios.get(
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`,
+        );
+
+        setDetails(response.data);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
     fetchData();
   }, [id]);
 
